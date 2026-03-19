@@ -47,30 +47,26 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
   margin-bottom:1.5rem;
 }
 
-/* CLOCKS – horizontal scroll on mobile, wrap on desktop */
+/* CLOCKS TICKER */
 .clocks{
-  display:flex;
-  flex-wrap:nowrap;
-  gap:.5rem;
-  overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
-  scrollbar-width:none;
-  flex:1;
-  min-width:0;
+  flex:1;min-width:0;overflow:hidden;position:relative;
 }
-.clocks::-webkit-scrollbar{display:none;}
+.clocks::before,.clocks::after{
+  content:'';position:absolute;top:0;width:20px;height:100%;z-index:2;pointer-events:none;
+}
+.clocks::before{left:0;background:linear-gradient(to right,var(--bg),transparent);}
+.clocks::after{right:0;background:linear-gradient(to left,var(--bg),transparent);}
+.clocks-track{
+  display:flex;gap:0;width:max-content;
+  animation:clkscroll 50s linear infinite;
+}
+.clocks-track:hover{animation-play-state:paused;}
+@keyframes clkscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .clk{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  background:var(--ll);
-  border:1px solid var(--bd);
-  border-radius:var(--r);
-  padding:.3rem .45rem;
-  min-width:56px;
-  flex-shrink:0;
+  display:inline-flex;flex-direction:column;align-items:center;
+  padding:.2rem .6rem;border-right:1px solid var(--bd);flex-shrink:0;
 }
-.clk-flag{font-size:14px;line-height:1;margin-bottom:1px;}
+.clk-flag{font-size:13px;line-height:1;margin-bottom:1px;}
 .clk-city{font-size:8px;color:var(--ld);font-weight:500;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;}
 .clk-time{font-family:'DM Mono',monospace;font-size:10px;color:var(--t1);font-weight:500;white-space:nowrap;margin-top:1px;}
 
@@ -174,28 +170,14 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
 /* Mobile base: single column, compact, everything stacks */
 @media(max-width:480px){
   .wrap{padding:1rem .85rem 2.5rem;}
-  .topbar{flex-direction:column;gap:.75rem;}
-  .clocks{flex-wrap:wrap;overflow-x:visible;}
-  .clk{min-width:calc(25% - .4rem);flex:1;}
   .hero h1{font-size:1.75rem;}
   .hero p{font-size:13px;}
   .waddr{font-size:10px;}
   .cbtn,.qbtn{font-size:10px;padding:4px 8px;}
   .ccard{padding:.95rem 1rem;}
 }
-
-/* Tablet */
-@media(min-width:481px) and (max-width:680px){
-  .clocks{flex-wrap:wrap;}
-  .clk{min-width:calc(20% - .4rem);}
-}
-
-/* Desktop — clocks in a neat horizontal row, wider cards */
 @media(min-width:681px){
   .wrap{padding:2rem 1.5rem 4rem;}
-  .topbar{align-items:center;}
-  .clocks{flex-wrap:nowrap;overflow-x:auto;}
-  .clk{min-width:62px;}
   .waddr{font-size:12px;}
   .cbtn{font-size:11px;padding:5px 12px;}
   .qbtn{font-size:11px;padding:4px 10px;}
@@ -209,7 +191,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t1);min-h
 
   <!-- TOP BAR: clocks left, toggle right -->
   <div class="topbar">
-    <div class="clocks" id="clocks"></div>
+    <div class="clocks"><div class="clocks-track" id="clocks"></div></div>
     <div class="toggle-wrap" onclick="toggleTheme()">
       <span class="ti">☀️</span>
       <div class="toggle-track"><div class="toggle-knob"></div></div>
@@ -280,17 +262,17 @@ const cities=[
   {n:'Joburg',    f:'🇿🇦',tz:'Africa/Johannesburg'},
 ];
 const cEl=document.getElementById('clocks');
-cities.forEach(c=>{
-  const k='ck'+c.tz.replace(/[/\-]/g,'');
-  const d=document.createElement('div');
+[...cities,...cities].forEach((c,i)=>{
+  const k='ck'+i+'_'+c.tz.replace(/[\/\-]/g,'');
+  const d=document.createElement('span');
   d.className='clk';
   d.innerHTML=`<span class="clk-flag">${c.f}</span><span class="clk-city">${c.n}</span><span class="clk-time" id="${k}">--:--</span>`;
   cEl.appendChild(d);
 });
 function tickClocks(){
   const now=new Date();
-  cities.forEach(c=>{
-    const k='ck'+c.tz.replace(/[/\-]/g,'');
+  [...cities,...cities].forEach((c,i)=>{
+    const k='ck'+i+'_'+c.tz.replace(/[\/\-]/g,'');
     const el=document.getElementById(k);
     if(el) el.textContent=now.toLocaleTimeString('es-ES',{timeZone:c.tz,hour:'2-digit',minute:'2-digit'});
   });
