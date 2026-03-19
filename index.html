@@ -1,308 +1,149 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crypto Portfolio — Mis Wallets</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --white: #ffffff;
-      --blue: #2563eb;
-      --blue-light: #dbeafe;
-      --blue-mid: #93c5fd;
-      --yellow: #fbbf24;
-      --yellow-light: #fef9c3;
-      --lila: #a78bfa;
-      --lila-light: #ede9fe;
-      --lila-dark: #6d28d9;
-      --text-dark: #1e1b4b;
-      --text-mid: #4b5563;
-      --border: #e5e7eb;
-      --bg: #f8f7ff;
+      --bg-page:#f8f7ff;--bg-card:#ffffff;--bg-input:#f9fafb;
+      --text-dark:#1e1b4b;--text-mid:#4b5563;--text-light:#9ca3af;
+      --border:#e5e7eb;--blue:#2563eb;--blue-light:#dbeafe;--blue-mid:#93c5fd;
+      --lila:#a78bfa;--lila-light:#ede9fe;--lila-dark:#6d28d9;
+      --yellow-light:#fef9c3;--yellow-border:#fde68a;--yellow-text:#92400e;
+      --clock-bg:#f3f0ff;--clock-city:#6d28d9;
     }
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--bg);
-      color: var(--text-dark);
-      min-height: 100vh;
+    [data-theme="dark"] {
+      --bg-page:#0f0e1a;--bg-card:#1a1828;--bg-input:#13121f;
+      --text-dark:#f0eeff;--text-mid:#a09cbe;--text-light:#5f5c7a;
+      --border:#2e2b45;--blue:#60a5fa;--blue-light:#1e3a5f;--blue-mid:#2563eb;
+      --lila:#c4b5fd;--lila-light:#2d2250;--lila-dark:#a78bfa;
+      --yellow-light:#2a2000;--yellow-border:#6b4f00;--yellow-text:#fcd34d;
+      --clock-bg:#1e1635;--clock-city:#c4b5fd;
     }
-    .page {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
-    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg-page);color:var(--text-dark);min-height:100vh;transition:background .3s,color .3s;}
+    .page{max-width:740px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+
+    /* TOPBAR */
+    .topbar{display:flex;justify-content:flex-end;align-items:center;margin-bottom:1.5rem;gap:.75rem;}
+    .theme-label{font-size:12px;color:var(--text-mid);}
+    .toggle-wrap{display:flex;align-items:center;gap:.5rem;cursor:pointer;user-select:none;}
+    .toggle-track{width:44px;height:24px;background:var(--border);border-radius:99px;position:relative;border:1px solid var(--border);transition:background .3s;}
+    [data-theme="dark"] .toggle-track{background:#4c1d95;}
+    .toggle-knob{width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .3s;box-shadow:0 1px 4px rgba(0,0,0,.25);}
+    [data-theme="dark"] .toggle-knob{transform:translateX(20px);background:#a78bfa;}
+    .toggle-icon{font-size:15px;line-height:1;}
 
     /* HERO */
-    .hero {
-      text-align: center;
-      padding: 3rem 0 2.5rem;
-      border-bottom: 1.5px solid var(--border);
-      margin-bottom: 2rem;
-    }
-    .hero-badge {
-      display: inline-block;
-      background: var(--lila-light);
-      color: var(--lila-dark);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      padding: 5px 16px;
-      border-radius: 99px;
-      margin-bottom: 1.1rem;
-    }
-    .hero h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: 2.6rem;
-      font-weight: 800;
-      color: var(--text-dark);
-      line-height: 1.1;
-      margin-bottom: .7rem;
-    }
-    .hero h1 span.blue { color: var(--blue); }
-    .hero h1 span.lila { color: var(--lila-dark); }
-    .hero p {
-      font-size: 15px;
-      color: var(--text-mid);
-      max-width: 400px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
+    .hero{text-align:center;padding:2rem 0 2.2rem;border-bottom:1px solid var(--border);margin-bottom:2rem;}
+    .hero-badge{display:inline-block;background:var(--lila-light);color:var(--lila-dark);font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:5px 16px;border-radius:99px;margin-bottom:1rem;}
+    .hero h1{font-family:'Syne',sans-serif;font-size:2.6rem;font-weight:800;line-height:1.1;margin-bottom:.7rem;color:var(--text-dark);}
+    .hero h1 .blue{color:var(--blue);}
+    .hero p{font-size:15px;color:var(--text-mid);max-width:400px;margin:0 auto;line-height:1.6;}
 
-    /* STATS BAR */
-    .stats-bar {
-      display: flex;
-      gap: 1rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
-    .stat-pill {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: .5rem 1rem;
-      font-size: 13px;
-      color: var(--text-mid);
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-    }
-    .stat-pill strong { color: var(--text-dark); font-weight: 500; }
+    /* CLOCKS */
+    .clocks-section{margin-bottom:2rem;}
+    .clocks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.75rem;}
+    .clock-card{background:var(--clock-bg);border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem;text-align:center;transition:border-color .2s;}
+    .clock-card:hover{border-color:var(--lila);}
+    .clock-flag{font-size:22px;margin-bottom:.3rem;line-height:1;}
+    .clock-city{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--clock-city);margin-bottom:.4rem;}
+    .clock-time{font-family:'DM Mono',monospace;font-size:1.2rem;font-weight:500;color:var(--text-dark);line-height:1;}
+    .clock-date{font-size:10px;color:var(--text-mid);margin-top:4px;}
 
-    /* SECTION TITLE */
-    .section-title {
-      font-family: 'Syne', sans-serif;
-      font-size: .8rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .14em;
-      color: var(--text-mid);
-      margin-bottom: 1rem;
-      padding-bottom: .5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    /* COIN CARDS */
-    .crypto-grid { display: grid; gap: 1rem; margin-bottom: 2rem; }
-
-    .coin-card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.4rem 1.5rem;
-      transition: box-shadow .2s, border-color .2s;
-    }
-    .coin-card:hover {
-      box-shadow: 0 6px 24px rgba(37,99,235,.09);
-      border-color: var(--blue-mid);
-    }
-    .coin-card.placeholder-card {
-      opacity: .55;
-      border-style: dashed;
-    }
-
-    .coin-header {
-      display: flex;
-      align-items: center;
-      gap: .85rem;
-      margin-bottom: 1.1rem;
-    }
-    .coin-icon {
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 20px; font-weight: 700;
-      flex-shrink: 0;
-    }
-    .coin-icon.btc  { background: #fff7e6; color: #b45309; }
-    .coin-icon.eth  { background: #eef2ff; color: #4338ca; }
-    .coin-icon.sol  { background: #f0fdf4; color: #16a34a; }
-    .coin-icon.bnb  { background: #fffbeb; color: #d97706; }
-    .coin-icon.usdt { background: #f0fdf4; color: #15803d; }
-    .coin-icon.xrp  { background: #eff6ff; color: #1d4ed8; }
-    .coin-icon.ada  { background: #eff6ff; color: #2563eb; }
-    .coin-icon.doge { background: #fffbeb; color: #b45309; }
-    .coin-icon.dot  { background: #fdf4ff; color: #7e22ce; }
-    .coin-icon.avax { background: #fff1f2; color: #be123c; }
-
-    .coin-name {
-      font-family: 'Syne', sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text-dark);
-    }
-    .coin-symbol {
-      font-size: 12px;
-      color: var(--text-mid);
-      font-weight: 400;
-      margin-left: 4px;
-    }
-    .coin-network {
-      font-size: 11px;
-      color: var(--lila-dark);
-      background: var(--lila-light);
-      padding: 2px 8px;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 3px;
-    }
-
-    /* WALLETS */
-    .wallets { display: flex; flex-direction: column; gap: .55rem; }
-
-    .wallet-row {
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: .6rem 1rem;
-    }
-    .wallet-num {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-mid);
-      min-width: 16px;
-    }
-    .wallet-addr {
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      color: var(--text-dark);
-      flex: 1;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .copy-btn {
-      flex-shrink: 0;
-      background: var(--blue-light);
-      color: var(--blue);
-      border: none;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 500;
-      font-family: 'DM Sans', sans-serif;
-      padding: 5px 12px;
-      border-radius: 7px;
-      transition: background .15s;
-      white-space: nowrap;
-    }
-    .copy-btn:hover { background: var(--blue-mid); }
-    .copy-btn.copied { background: #dcfce7; color: #166534; }
-
-    .qr-toggle {
-      flex-shrink: 0;
-      background: none;
-      border: 1px solid var(--border);
-      color: var(--text-mid);
-      font-size: 11px;
-      font-family: 'DM Sans', sans-serif;
-      cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 7px;
-      transition: border-color .15s, color .15s;
-    }
-    .qr-toggle:hover { border-color: var(--lila); color: var(--lila-dark); }
-
-    .qr-container {
-      display: none;
-      text-align: center;
-      padding: .75rem 0 .25rem;
-    }
-    .qr-container.show { display: block; }
-    .qr-container canvas {
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .qr-label {
-      font-size: 10px;
-      color: var(--text-mid);
-      margin-top: 5px;
-      font-family: monospace;
-      word-break: break-all;
-      max-width: 180px;
-      margin-left: auto;
-      margin-right: auto;
-    }
+    /* STATS */
+    .stats-bar{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:2rem;}
+    .stat-pill{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.5rem 1rem;font-size:13px;color:var(--text-mid);display:flex;align-items:center;gap:.4rem;}
+    .stat-pill strong{color:var(--text-dark);font-weight:500;}
 
     /* WARNING */
-    .note-box {
-      background: var(--yellow-light);
-      border: 1px solid #fde68a;
-      border-radius: 14px;
-      padding: 1rem 1.3rem;
-      font-size: 13px;
-      color: #92400e;
-      line-height: 1.65;
-      margin-bottom: 2rem;
-      display: flex;
-      gap: .8rem;
-      align-items: flex-start;
-    }
-    .note-icon { font-size: 17px; flex-shrink: 0; margin-top: 1px; }
+    .note-box{background:var(--yellow-light);border:1px solid var(--yellow-border);border-radius:14px;padding:1rem 1.3rem;font-size:13px;color:var(--yellow-text);line-height:1.65;margin-bottom:2rem;display:flex;gap:.8rem;align-items:flex-start;}
+    .note-icon{font-size:17px;flex-shrink:0;margin-top:1px;}
 
-    /* FOOTER */
-    .footer {
-      text-align: center;
-      padding-top: 2rem;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text-mid);
-      line-height: 1.8;
-    }
-    .footer strong { color: var(--lila-dark); }
-    .footer a { color: var(--blue); text-decoration: none; }
+    /* SECTION */
+    .section-title{font-family:'Syne',sans-serif;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--text-mid);margin-bottom:1rem;padding-bottom:.5rem;border-bottom:1px solid var(--border);}
 
-    /* RESPONSIVE */
-    @media (max-width: 500px) {
-      .hero h1 { font-size: 1.9rem; }
-      .wallet-addr { font-size: 10px; }
-      .copy-btn, .qr-toggle { font-size: 10px; padding: 4px 8px; }
+    /* COIN CARDS */
+    .crypto-grid{display:grid;gap:1rem;margin-bottom:2rem;}
+    .coin-card{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:1.4rem 1.5rem;transition:box-shadow .2s,border-color .2s;}
+    .coin-card:hover{box-shadow:0 6px 24px rgba(99,60,235,.1);border-color:var(--blue-mid);}
+    .coin-card.placeholder-card{opacity:.5;border-style:dashed;}
+    .coin-header{display:flex;align-items:center;gap:.85rem;margin-bottom:1.1rem;}
+    .coin-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;}
+    .ci-btc{background:#fff7e6;color:#b45309;} .ci-eth{background:#eef2ff;color:#4338ca;}
+    .ci-sol{background:#f0fdf4;color:#16a34a;} .ci-bnb{background:#fffbeb;color:#d97706;}
+    .ci-usdt{background:#f0fdf4;color:#15803d;} .ci-xrp{background:#eff6ff;color:#1d4ed8;}
+    .ci-ada{background:#eff6ff;color:#2563eb;} .ci-doge{background:#fffbeb;color:#b45309;}
+    .ci-dot{background:#fdf4ff;color:#7e22ce;} .ci-avax{background:#fff1f2;color:#be123c;}
+    [data-theme="dark"] .ci-btc{background:#2d1f00;color:#fbbf24;}
+    [data-theme="dark"] .ci-eth{background:#1e1a4f;color:#a5b4fc;}
+    [data-theme="dark"] .ci-sol{background:#052e16;color:#4ade80;}
+    [data-theme="dark"] .ci-bnb{background:#2d1900;color:#fcd34d;}
+    [data-theme="dark"] .ci-usdt{background:#052e16;color:#4ade80;}
+    [data-theme="dark"] .ci-xrp{background:#0c1f4f;color:#93c5fd;}
+    [data-theme="dark"] .ci-ada{background:#0c1f4f;color:#93c5fd;}
+    [data-theme="dark"] .ci-doge{background:#2d1900;color:#fcd34d;}
+    [data-theme="dark"] .ci-dot{background:#2d1049;color:#d8b4fe;}
+    [data-theme="dark"] .ci-avax{background:#3b0a14;color:#fca5a5;}
+    .coin-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1.05rem;color:var(--text-dark);}
+    .coin-symbol{font-size:12px;color:var(--text-mid);font-weight:400;margin-left:4px;}
+    .coin-network{font-size:11px;color:var(--lila-dark);background:var(--lila-light);padding:2px 8px;border-radius:6px;display:inline-block;margin-top:3px;}
+    .wallets{display:flex;flex-direction:column;gap:.55rem;}
+    .wallet-row{display:flex;align-items:center;gap:.6rem;background:var(--bg-input);border:1px solid var(--border);border-radius:11px;padding:.6rem 1rem;}
+    .wallet-num{font-size:11px;font-weight:600;color:var(--text-mid);min-width:16px;}
+    .wallet-addr{font-family:'DM Mono',monospace;font-size:12px;color:var(--text-dark);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .copy-btn{flex-shrink:0;background:var(--blue-light);color:var(--blue);border:none;cursor:pointer;font-size:11px;font-weight:500;font-family:'DM Sans',sans-serif;padding:5px 12px;border-radius:7px;transition:background .15s;white-space:nowrap;}
+    .copy-btn:hover{background:var(--blue-mid);color:#fff;}
+    .copy-btn.copied{background:#dcfce7;color:#166534;}
+    [data-theme="dark"] .copy-btn.copied{background:#052e16;color:#4ade80;}
+    .qr-toggle{flex-shrink:0;background:none;border:1px solid var(--border);color:var(--text-mid);font-size:11px;font-family:'DM Sans',sans-serif;cursor:pointer;padding:4px 10px;border-radius:7px;transition:border-color .15s,color .15s;}
+    .qr-toggle:hover{border-color:var(--lila);color:var(--lila-dark);}
+    .qr-container{display:none;text-align:center;padding:.75rem 0 .3rem;}
+    .qr-container.show{display:block;}
+    .qr-container canvas{border-radius:10px;border:1px solid var(--border);}
+    .qr-label{font-size:10px;color:var(--text-mid);margin-top:5px;font-family:'DM Mono',monospace;word-break:break-all;max-width:200px;margin-left:auto;margin-right:auto;}
+    .footer{text-align:center;padding-top:2rem;border-top:1px solid var(--border);font-size:12px;color:var(--text-mid);line-height:1.9;}
+    .footer strong{color:var(--lila-dark);}
+    @media(max-width:500px){
+      .hero h1{font-size:1.9rem;}
+      .wallet-addr{font-size:10px;}
+      .copy-btn,.qr-toggle{font-size:10px;padding:4px 8px;}
+      .clocks-grid{grid-template-columns:repeat(2,1fr);}
     }
   </style>
 </head>
 <body>
 <div class="page">
 
-  <!-- HERO -->
+  <div class="topbar">
+    <span class="theme-label" id="themeLabel">Modo claro</span>
+    <div class="toggle-wrap" onclick="toggleTheme()">
+      <span class="toggle-icon">☀️</span>
+      <div class="toggle-track"><div class="toggle-knob"></div></div>
+      <span class="toggle-icon">🌙</span>
+    </div>
+  </div>
+
   <div class="hero">
     <div class="hero-badge">Crypto Portfolio</div>
     <h1>Envíame <span class="blue">Crypto</span></h1>
     <p>Aquí están todas mis wallets activas. Copia la dirección o escanea el QR de la red que prefieras.</p>
   </div>
 
-  <!-- STATS -->
-  <div class="stats-bar">
+  <div class="clocks-section">
+    <div class="section-title">Hora mundial · tiempo real</div>
+    <div class="clocks-grid" id="clocksGrid"></div>
+  </div>
+
+  <div class="stats-bar" style="margin-top:2rem">
     <div class="stat-pill">🔗 <strong>4</strong>&nbsp;redes activas</div>
     <div class="stat-pill">👛 <strong>8</strong>&nbsp;wallets configuradas</div>
     <div class="stat-pill">🪙 <strong>BTC · ETH · SOL · BNB</strong></div>
   </div>
 
-  <!-- WARNING -->
   <div class="note-box">
     <span class="note-icon">⚠️</span>
     <span>Verifica siempre que estás enviando en la <strong>red correcta</strong>. Enviar a la red equivocada puede resultar en pérdida permanente de fondos. Ante la duda, envía primero una cantidad pequeña.</span>
@@ -311,159 +152,114 @@
   <div class="section-title">Mis wallets</div>
   <div class="crypto-grid" id="cryptoGrid"></div>
 
-  <!-- FOOTER -->
   <div class="footer">
     Verifica siempre las direcciones antes de enviar · No me hago responsable de errores de red<br>
     Generado con <strong>Claude by Anthropic</strong>
   </div>
-
 </div>
 
 <script>
-const coins = [
-  {
-    id: 'btc', name: 'Bitcoin', symbol: 'BTC', icon: '₿', iconClass: 'btc',
-    network: 'Bitcoin Network',
-    wallets: [
-      '38yPd6Uxb3FYjXqyzCbqrajAiNmJu8GrZh',
-      'bc1qenrnrdyccaehcz29pcr36dwel8dex3uwm39cwa'
-    ]
-  },
-  {
-    id: 'eth', name: 'Ethereum', symbol: 'ETH', icon: 'Ξ', iconClass: 'eth',
-    network: 'ERC-20',
-    wallets: [
-      '0xbEF99DDc3519222B19E374f91db9d52fDDdd26e5',
-      '0xEa29c6D431e4627eE6b7CA1226de62929e7f6663'
-    ]
-  },
-  {
-    id: 'sol', name: 'Solana', symbol: 'SOL', icon: '◎', iconClass: 'sol',
-    network: 'Solana Network',
-    wallets: [
-      '5eeAM4APeaqYGnHmPTMcjEQ1sx8oW4CDo6fK2Prmg2Si',
-      '7pA9nHTAcfrtdEPfSSxpLxzxKujVkREehNG4aQTunsb6'
-    ]
-  },
-  {
-    id: 'bnb', name: 'BNB Chain', symbol: 'BNB', icon: '⬡', iconClass: 'bnb',
-    network: 'BEP-20',
-    wallets: [
-      '0xEa29c6D431e4627eE6b7CA1226de62929e7f6663',
-      '0xbEF99DDc3519222B19E374f91db9d52fDDdd26e5'
-    ]
-  },
-  {
-    id: 'usdt', name: 'Tether (USDT)', symbol: 'USDT', icon: '₮', iconClass: 'usdt',
-    network: 'ERC-20 / BEP-20',
-    wallets: null,
-    note: 'Usa las wallets de ETH (ERC-20) o BNB (BEP-20) indicadas arriba.'
-  },
-  {
-    id: 'xrp', name: 'XRP', symbol: 'XRP', icon: 'X', iconClass: 'xrp',
-    network: 'XRP Ledger',
-    wallets: null, note: 'Agrega tu dirección XRP aquí.'
-  },
-  {
-    id: 'ada', name: 'Cardano', symbol: 'ADA', icon: '₳', iconClass: 'ada',
-    network: 'Cardano',
-    wallets: null, note: 'Agrega tu dirección ADA aquí.'
-  },
-  {
-    id: 'doge', name: 'Dogecoin', symbol: 'DOGE', icon: 'Ð', iconClass: 'doge',
-    network: 'Dogecoin',
-    wallets: null, note: 'Agrega tu dirección DOGE aquí.'
-  },
-  {
-    id: 'dot', name: 'Polkadot', symbol: 'DOT', icon: '●', iconClass: 'dot',
-    network: 'Polkadot',
-    wallets: null, note: 'Agrega tu dirección DOT aquí.'
-  },
-  {
-    id: 'avax', name: 'Avalanche', symbol: 'AVAX', icon: 'A', iconClass: 'avax',
-    network: 'C-Chain',
-    wallets: null, note: 'Agrega tu dirección AVAX aquí.'
-  }
+/* THEME */
+function toggleTheme(){
+  const h=document.documentElement;
+  const dark=h.getAttribute('data-theme')==='dark';
+  h.setAttribute('data-theme',dark?'light':'dark');
+  document.getElementById('themeLabel').textContent=dark?'Modo claro':'Modo oscuro';
+  localStorage.setItem('theme',dark?'light':'dark');
+}
+(function(){
+  const s=localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  document.documentElement.setAttribute('data-theme',s);
+  window.addEventListener('DOMContentLoaded',()=>{
+    document.getElementById('themeLabel').textContent=s==='dark'?'Modo oscuro':'Modo claro';
+  });
+})();
+
+/* CLOCKS */
+const cities=[
+  {name:'Madrid',flag:'🇪🇸',tz:'Europe/Madrid'},
+  {name:'Nueva York',flag:'🇺🇸',tz:'America/New_York'},
+  {name:'Los Ángeles',flag:'🇺🇸',tz:'America/Los_Angeles'},
+  {name:'Londres',flag:'🇬🇧',tz:'Europe/London'},
+  {name:'Dubái',flag:'🇦🇪',tz:'Asia/Dubai'},
+  {name:'Tokio',flag:'🇯🇵',tz:'Asia/Tokyo'},
+  {name:'Singapur',flag:'🇸🇬',tz:'Asia/Singapore'},
+  {name:'Sydney',flag:'🇦🇺',tz:'Australia/Sydney'},
+  {name:'São Paulo',flag:'🇧🇷',tz:'America/Sao_Paulo'},
+  {name:'México',flag:'🇲🇽',tz:'America/Mexico_City'},
+  {name:'Buenos Aires',flag:'🇦🇷',tz:'America/Argentina/Buenos_Aires'},
+  {name:'Johannesburgo',flag:'🇿🇦',tz:'Africa/Johannesburg'},
 ];
-
-const grid = document.getElementById('cryptoGrid');
-const qrInstances = {};
-
-coins.forEach(coin => {
-  const card = document.createElement('div');
-  card.className = 'coin-card' + (!coin.wallets ? ' placeholder-card' : '');
-
-  let walletsHTML = '';
-
-  if (coin.wallets) {
-    walletsHTML = coin.wallets.map((addr, i) => {
-      const addrId = coin.id + '-' + i;
-      const short = addr.length > 38 ? addr.slice(0,14) + '...' + addr.slice(-12) : addr;
-      return `
-        <div>
-          <div class="wallet-row">
-            <span class="wallet-num">${i + 1}</span>
-            <span class="wallet-addr" title="${addr}">${short}</span>
-            <button class="copy-btn" onclick="copyAddr('${addr}', this)">Copiar</button>
-            <button class="qr-toggle" onclick="toggleQR('${addrId}', '${addr}')">QR</button>
-          </div>
-          <div class="qr-container" id="qr-${addrId}">
-            <div class="qr-label">${addr}</div>
-          </div>
-        </div>`;
-    }).join('');
-  } else {
-    walletsHTML = `<div class="wallet-row"><span class="wallet-addr" style="color:#9ca3af;font-style:italic;font-family:'DM Sans',sans-serif">${coin.note}</span></div>`;
-  }
-
-  card.innerHTML = `
-    <div class="coin-header">
-      <div class="coin-icon ${coin.iconClass}">${coin.icon}</div>
-      <div>
-        <div class="coin-name">${coin.name} <span class="coin-symbol">${coin.symbol}</span></div>
-        <span class="coin-network">${coin.network}</span>
-      </div>
-    </div>
-    <div class="wallets">${walletsHTML}</div>`;
-
-  grid.appendChild(card);
+const cg=document.getElementById('clocksGrid');
+cities.forEach(c=>{
+  const key=c.tz.replace(/\//g,'-');
+  const d=document.createElement('div');
+  d.className='clock-card';
+  d.innerHTML=`<div class="clock-flag">${c.flag}</div><div class="clock-city">${c.name}</div><div class="clock-time" id="ct-${key}">--:--:--</div><div class="clock-date" id="cd-${key}">---</div>`;
+  cg.appendChild(d);
 });
-
-function copyAddr(addr, btn) {
-  navigator.clipboard.writeText(addr).then(() => {
-    const orig = btn.textContent;
-    btn.textContent = '✓ Copiado';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
-  }).catch(() => {
-    const ta = document.createElement('textarea');
-    ta.value = addr; document.body.appendChild(ta);
-    ta.select(); document.execCommand('copy');
-    document.body.removeChild(ta);
-    btn.textContent = '✓ Copiado';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = 'Copiar'; btn.classList.remove('copied'); }, 2000);
+function tick(){
+  const now=new Date();
+  cities.forEach(c=>{
+    const k=c.tz.replace(/\//g,'-');
+    const te=document.getElementById('ct-'+k);
+    const de=document.getElementById('cd-'+k);
+    if(te) te.textContent=now.toLocaleTimeString('es-ES',{timeZone:c.tz,hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    if(de) de.textContent=now.toLocaleDateString('es-ES',{timeZone:c.tz,weekday:'short',day:'numeric',month:'short'});
   });
 }
+tick(); setInterval(tick,1000);
 
-function toggleQR(id, addr) {
-  const container = document.getElementById('qr-' + id);
-  if (container.classList.contains('show')) {
-    container.classList.remove('show');
-    return;
+/* COINS */
+const coins=[
+  {id:'btc',name:'Bitcoin',symbol:'BTC',icon:'₿',ic:'ci-btc',net:'Bitcoin Network',wallets:['38yPd6Uxb3FYjXqyzCbqrajAiNmJu8GrZh','bc1qenrnrdyccaehcz29pcr36dwel8dex3uwm39cwa']},
+  {id:'eth',name:'Ethereum',symbol:'ETH',icon:'Ξ',ic:'ci-eth',net:'ERC-20',wallets:['0xbEF99DDc3519222B19E374f91db9d52fDDdd26e5','0xEa29c6D431e4627eE6b7CA1226de62929e7f6663']},
+  {id:'sol',name:'Solana',symbol:'SOL',icon:'◎',ic:'ci-sol',net:'Solana Network',wallets:['5eeAM4APeaqYGnHmPTMcjEQ1sx8oW4CDo6fK2Prmg2Si','7pA9nHTAcfrtdEPfSSxpLxzxKujVkREehNG4aQTunsb6']},
+  {id:'bnb',name:'BNB Chain',symbol:'BNB',icon:'⬡',ic:'ci-bnb',net:'BEP-20',wallets:['0xEa29c6D431e4627eE6b7CA1226de62929e7f6663','0xbEF99DDc3519222B19E374f91db9d52fDDdd26e5']},
+  {id:'usdt',name:'Tether (USDT)',symbol:'USDT',icon:'₮',ic:'ci-usdt',net:'ERC-20 / BEP-20',wallets:null,note:'Usa las wallets de ETH (ERC-20) o BNB (BEP-20) indicadas arriba.'},
+  {id:'xrp',name:'XRP',symbol:'XRP',icon:'X',ic:'ci-xrp',net:'XRP Ledger',wallets:null,note:'Agrega tu dirección XRP aquí.'},
+  {id:'ada',name:'Cardano',symbol:'ADA',icon:'₳',ic:'ci-ada',net:'Cardano',wallets:null,note:'Agrega tu dirección ADA aquí.'},
+  {id:'doge',name:'Dogecoin',symbol:'DOGE',icon:'Ð',ic:'ci-doge',net:'Dogecoin',wallets:null,note:'Agrega tu dirección DOGE aquí.'},
+  {id:'dot',name:'Polkadot',symbol:'DOT',icon:'●',ic:'ci-dot',net:'Polkadot',wallets:null,note:'Agrega tu dirección DOT aquí.'},
+  {id:'avax',name:'Avalanche',symbol:'AVAX',icon:'A',ic:'ci-avax',net:'C-Chain',wallets:null,note:'Agrega tu dirección AVAX aquí.'},
+];
+const grid=document.getElementById('cryptoGrid');
+const qrI={};
+coins.forEach(coin=>{
+  const card=document.createElement('div');
+  card.className='coin-card'+(coin.wallets?'':' placeholder-card');
+  let wHTML='';
+  if(coin.wallets){
+    wHTML=coin.wallets.map((addr,i)=>{
+      const aid=coin.id+'-'+i;
+      const sh=addr.length>38?addr.slice(0,14)+'...'+addr.slice(-12):addr;
+      return `<div><div class="wallet-row"><span class="wallet-num">${i+1}</span><span class="wallet-addr" title="${addr}">${sh}</span><button class="copy-btn" onclick="copyAddr('${addr}',this)">Copiar</button><button class="qr-toggle" onclick="toggleQR('${aid}','${addr}')">QR</button></div><div class="qr-container" id="qr-${aid}"><div class="qr-label">${addr}</div></div></div>`;
+    }).join('');
+  } else {
+    wHTML=`<div class="wallet-row"><span class="wallet-addr" style="color:var(--text-light);font-style:italic">${coin.note}</span></div>`;
   }
-  container.classList.add('show');
-  if (!qrInstances[id]) {
-    const canvas = document.createElement('div');
-    container.insertBefore(canvas, container.firstChild);
-    qrInstances[id] = new QRCode(canvas, {
-      text: addr,
-      width: 140,
-      height: 140,
-      colorDark: '#1e1b4b',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.M
-    });
+  card.innerHTML=`<div class="coin-header"><div class="coin-icon ${coin.ic}">${coin.icon}</div><div><div class="coin-name">${coin.name}<span class="coin-symbol">${coin.symbol}</span></div><span class="coin-network">${coin.net}</span></div></div><div class="wallets">${wHTML}</div>`;
+  grid.appendChild(card);
+});
+function copyAddr(addr,btn){
+  navigator.clipboard.writeText(addr).then(()=>{
+    btn.textContent='✓ Copiado';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('copied');},2000);
+  }).catch(()=>{
+    const t=document.createElement('textarea');t.value=addr;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);
+    btn.textContent='✓ Copiado';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copiar';btn.classList.remove('copied');},2000);
+  });
+}
+function toggleQR(id,addr){
+  const c=document.getElementById('qr-'+id);
+  if(c.classList.contains('show')){c.classList.remove('show');return;}
+  c.classList.add('show');
+  if(!qrI[id]){
+    const dark=document.documentElement.getAttribute('data-theme')==='dark';
+    const w=document.createElement('div');
+    c.insertBefore(w,c.firstChild);
+    qrI[id]=new QRCode(w,{text:addr,width:140,height:140,colorDark:dark?'#c4b5fd':'#1e1b4b',colorLight:dark?'#13121f':'#ffffff',correctLevel:QRCode.CorrectLevel.M});
   }
 }
 </script>
